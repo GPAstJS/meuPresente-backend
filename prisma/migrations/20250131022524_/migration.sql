@@ -1,0 +1,12 @@
+/*
+  Warnings:
+
+  - You are about to drop the column `address` on the `Event` table. All the data in the column will be lost.
+  - Added the required column `postalCode` to the `Event` table without a default value. This is not possible if the table is not empty.
+
+*/
+-- AlterTable
+ALTER TABLE "Event" DROP COLUMN "address",
+ADD COLUMN     "postalCode" TEXT NOT NULL,
+ALTER COLUMN "inviteLink" DROP NOT NULL,
+ALTER COLUMN "tag" DROP NOT NULL;

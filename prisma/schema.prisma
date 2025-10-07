@@ -1,0 +1,43 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["relationJoins"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  name       String
+  email      String   @unique
+  password   String
+  cpfCnpj    String   @unique
+  cell       String   @default("")
+  city       String   @default("")
+  state      String   @default("")
+  postalCode String   @default("")
+  country    String   @default("")
+  img        String?  @default("")
+  events     Event[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+}
+
+model Event {
+  id         Int      @id @default(autoincrement())
+  asaasId    String?
+  name       String
+  date       String
+  author     User?    @relation(fields: [authorId], references: [id])
+  authorId   Int?
+  postalCode String
+  inviteLink String?
+  color      String
+  design     String
+  background String
+  tag        String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <body>
+
+        <input id="input" type="file" accept="image/png, image/jpeg, image/webp">
+
+        <button onclick="uploadFile()">clica</button>
+        
+    </body>
+
+    <script>
+
+    const input = document.getElementById("input").files[0];
+    
+        const uploadFile = async () => {
+
+            const response = await fetch("http://127.0.0.1:8083/users/update", {
+                method: "PUT",
+                headers: {
+                    "Authorization": `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzM3NjcyNzQyLCJleHAiOjE3Mzc2NzYzNDJ9.QwQSfb0JXlTxGb8muOebiQGYxcAD8hokEs9xJBPrB6g`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({})
+            })
+
+        }
+
+    </script>
+</html>
